@@ -5,89 +5,82 @@ def main():
         filename = f"on_{colour}.json"
         t = template.replace('COLOUR', colour)
 
-        with open(filename, 'w+') as file:
+        with open(filename, 'w+', newline='') as file:
             file.write(t)
 
 
-template = '''[
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": 0,
-      "offsetY": 0,
-      "offsetZ": -1,
-      "predicate": {
-        "block": {
-          "blocks": [
-            "minecraft:COLOUR_carpet"
-          ]
+template = '''{
+  "type": "minecraft:all_of",
+  "terms": [
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": 0,
+        "offsetY": 0,
+        "offsetZ": -1,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:COLOUR_carpet"
+          }
         }
       }
-    }
-  },
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": 0,
-      "offsetY": 0,
-      "offsetZ": 1,
-      "predicate": {
-        "block": {
-          "blocks": [
-            "minecraft:COLOUR_carpet"
-          ]
+    },
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": 0,
+        "offsetY": 0,
+        "offsetZ": 1,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:COLOUR_carpet"
+          }
         }
       }
-    }
-  },
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": -1,
+    },
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": -1,
+        "offsetY": 0,
+        "offsetZ": 0,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:COLOUR_carpet"
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": 1,
+        "offsetY": 0,
+        "offsetZ": 0,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:COLOUR_carpet"
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:location_check",
+      "offsetX": 0,
       "offsetY": 0,
       "offsetZ": 0,
       "predicate": {
         "block": {
-          "blocks": [
-            "minecraft:COLOUR_carpet"
-          ]
+          "blocks": "minecraft:COLOUR_carpet"
         }
       }
     }
-  },
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": 1,
-      "offsetY": 0,
-      "offsetZ": 0,
-      "predicate": {
-        "block": {
-          "blocks": [
-            "minecraft:COLOUR_carpet"
-          ]
-        }
-      }
-    }
-  },
-  {
-    "condition": "minecraft:location_check",
-    "offsetX": 0,
-    "offsetY": 0,
-    "offsetZ": 0,
-    "predicate": {
-      "block": {
-        "blocks": [
-          "minecraft:COLOUR_carpet"
-        ]
-      }
-    }
-  }
-]'''
+  ]
+}'''
 
 colours = [
         'white',

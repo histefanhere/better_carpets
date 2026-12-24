@@ -1,79 +1,72 @@
-[
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": 0,
-      "offsetY": 0,
-      "offsetZ": -1,
-      "predicate": {
-        "block": {
-          "blocks": [
-            "minecraft:light_gray_carpet"
-          ]
+{
+  "type": "minecraft:all_of",
+  "terms": [
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": 0,
+        "offsetY": 0,
+        "offsetZ": -1,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:light_gray_carpet"
+          }
         }
       }
-    }
-  },
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": 0,
-      "offsetY": 0,
-      "offsetZ": 1,
-      "predicate": {
-        "block": {
-          "blocks": [
-            "minecraft:light_gray_carpet"
-          ]
+    },
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": 0,
+        "offsetY": 0,
+        "offsetZ": 1,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:light_gray_carpet"
+          }
         }
       }
-    }
-  },
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": -1,
+    },
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": -1,
+        "offsetY": 0,
+        "offsetZ": 0,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:light_gray_carpet"
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:inverted",
+      "term": {
+        "type": "minecraft:location_check",
+        "offsetX": 1,
+        "offsetY": 0,
+        "offsetZ": 0,
+        "predicate": {
+          "block": {
+            "blocks": "minecraft:light_gray_carpet"
+          }
+        }
+      }
+    },
+    {
+      "type": "minecraft:location_check",
+      "offsetX": 0,
       "offsetY": 0,
       "offsetZ": 0,
       "predicate": {
         "block": {
-          "blocks": [
-            "minecraft:light_gray_carpet"
-          ]
+          "blocks": "minecraft:light_gray_carpet"
         }
       }
     }
-  },
-  {
-    "condition": "minecraft:inverted",
-    "term": {
-      "condition": "minecraft:location_check",
-      "offsetX": 1,
-      "offsetY": 0,
-      "offsetZ": 0,
-      "predicate": {
-        "block": {
-          "blocks": [
-            "minecraft:light_gray_carpet"
-          ]
-        }
-      }
-    }
-  },
-  {
-    "condition": "minecraft:location_check",
-    "offsetX": 0,
-    "offsetY": 0,
-    "offsetZ": 0,
-    "predicate": {
-      "block": {
-        "blocks": [
-          "minecraft:light_gray_carpet"
-        ]
-      }
-    }
-  }
-]
+  ]
+}
