@@ -3,5 +3,8 @@
     "min_format": 121,
     "max_format": 121,
     "description": "Better Carpet Teleportation"
+  },
+  "better_carpets": {
+    "minecraft_version": "26.3"
   }
 }

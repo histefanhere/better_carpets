@@ -1,0 +1,63 @@
+name: Build datapack
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to publish releases on tag pushes
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Validate JSON files
+        run: |
+          find . -path ./.git -prune -o -name '*.json' -print -o -name '*.mcmeta' -print \
+            | while read -r f; do jq empty "$f" || { echo "::error file=$f::Invalid JSON"; exit 1; }; done
+
+      - name: Check generated predicates are up to date
+        working-directory: data/bc/predicate
+        run: |
+          python3 generate_predicates.py
+          git diff --ignore-cr-at-eol --exit-code -- . \
+            || { echo "::error::Predicates are out of date. Run generate_predicates.py and commit."; exit 1; }
+
+      - name: Work out version names
+        id: meta
+        run: |
+          mc=$(jq -r '.better_carpets.minecraft_version // empty' pack.mcmeta)
+          [ -n "$mc" ] || { echo "::error file=pack.mcmeta::Missing better_carpets.minecraft_version"; exit 1; }
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            ver="${GITHUB_REF_NAME}"
+          else
+            ver="${GITHUB_REF_NAME//\//-}-${GITHUB_SHA::7}"
+          fi
+          echo "mc=$mc" >> "$GITHUB_OUTPUT"
+          echo "file=better_carpets_${ver}_mc${mc}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Build zip
+        run: |
+          zip -r -X "${{ steps.meta.outputs.file }}" pack.mcmeta LICENSE README.md MANUAL.md data \
+            -x '*.py' '*.template' 'data/bc/function/template/*'
+          unzip -l "${{ steps.meta.outputs.file }}"
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ steps.meta.outputs.file }}
+          archive: false
+          if-no-files-found: error
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" "${{ steps.meta.outputs.file }}" \
+            --title "${GITHUB_REF_NAME} (Minecraft ${{ steps.meta.outputs.mc }})" \
+            --generate-notes
