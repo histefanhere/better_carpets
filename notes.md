@@ -49,6 +49,47 @@
 - purple_border purple, !wild, ow => border
 - admin: brown
 
+## Releasing a new version
+
+Releases are built automatically by GitHub Actions (`.github/workflows/build.yml`).
+Every push builds a test zip; pushing a `v*` tag publishes a GitHub Release.
+
+1. Make sure everything is committed and pushed to `main`, and the latest
+   **Build datapack** run on the Actions tab is green
+   - if you changed `generate_predicates.py`, run it and commit the regenerated
+     predicates first, otherwise the build fails
+2. (optional) Test the build: download the zip from the run's **Artifacts**
+   section, drop it into a world's `datapacks/` folder and `/reload`
+3. Tag the release and push the tag:
+   ```
+   git tag v1.5
+   git push origin v1.5
+   ```
+4. Wait ~1 min, then check the Releases page: it will be titled
+   `v1.5 (Minecraft 26.3)` with `better_carpets_v1.5_mc26.3.zip` attached
+   and auto-generated notes (edit the notes on GitHub if needed)
+
+What goes in the zip: `pack.mcmeta`, `LICENSE`, `README.md`, `MANUAL.md` and
+`data/` - minus `*.py` generators and `*.template` files.
+
+### Updating for a new Minecraft version
+
+Before tagging a release for a new MC version, update `pack.mcmeta`:
+- `pack.min_format` / `pack.max_format`: the new data pack format
+  (`pack_version.data_major` in the server jar's `version.json`)
+- `better_carpets.minecraft_version`: the MC version used in the zip name
+  (Minecraft ignores this section, it's only for the build)
+
+### Fixing a bad release
+
+Delete the release on GitHub, then delete and re-push the tag:
+```
+git tag -d v1.5
+git push origin :refs/tags/v1.5
+git tag v1.5
+git push origin v1.5
+```
+
 ## Tasks
 
 TODO:
