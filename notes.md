@@ -52,7 +52,7 @@
 ## Releasing a new version
 
 Releases are built automatically by GitHub Actions (`.github/workflows/build.yml`).
-Every push builds a test zip; pushing a `v*` tag publishes a GitHub Release.
+Every push builds a test zip; pushing a `v*` tag creates a **draft** GitHub Release.
 
 1. Make sure everything is committed and pushed to `main`, and the latest
    **Build datapack** run on the Actions tab is green
@@ -65,9 +65,10 @@ Every push builds a test zip; pushing a `v*` tag publishes a GitHub Release.
    git tag v1.5
    git push origin v1.5
    ```
-4. Wait ~1 min, then check the Releases page: it will be titled
+4. Wait ~1 min, then open the Releases page: there will be a **draft** titled
    `v1.5 (Minecraft 26.3)` with `better_carpets_v1.5_mc26.3.zip` attached
-   and auto-generated notes (edit the notes on GitHub if needed)
+   and auto-generated notes. Drafts are only visible to repo collaborators
+5. Edit the draft (notes, title) and click **Publish release** to make it public
 
 What goes in the zip: `pack.mcmeta`, `LICENSE`, `README.md`, `MANUAL.md` and
 `data/` - minus `*.py` generators and `*.template` files.
@@ -82,7 +83,7 @@ Before tagging a release for a new MC version, update `pack.mcmeta`:
 
 ### Fixing a bad release
 
-Delete the release on GitHub, then delete and re-push the tag:
+Delete the release (or draft) on GitHub, then delete and re-push the tag:
 ```
 git tag -d v1.5
 git push origin :refs/tags/v1.5

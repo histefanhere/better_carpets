@@ -53,11 +53,12 @@ jobs:
           archive: false
           if-no-files-found: error
 
-      - name: Publish release
+      - name: Create draft release
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${GITHUB_REF_NAME}" "${{ steps.meta.outputs.file }}" \
             --title "${GITHUB_REF_NAME} (Minecraft ${{ steps.meta.outputs.mc }})" \
-            --generate-notes
+            --generate-notes \
+            --draft
